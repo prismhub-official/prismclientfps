@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Prism HUD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-viewport">
+    <div id="fps-mod" class="hud-module text-shadow-raw corner-fps">41 FPS</div>
+    <div id="sprint-mod" class="hud-module text-shadow-raw corner-sprint">Sprinting (Toggled)</div>
+    <div id="potion-mod" class="hud-module potion-status-box">
+      <div class="potion-icon">👟</div>
+      <div class="potion-details">
+        <div class="potion-name">Speed I</div>
+        <div class="potion-timer">59:59:40</div>
+      </div>
+    </div>
+    <div id="boss-bar-mod" class="hud-module boss-bar-wrapper">
+      <div class="boss-bar-title">BOSS BAR</div>
+      <div class="boss-bar-container"><div class="boss-bar-fill"></div></div>
+    </div>
+    <div id="armor-status-mod" class="hud-module armor-status-compact">
+      <span class="armor-icon-svg">👕</span><span class="armor-value-txt">100</span>
+    </div>
+    <div id="armor-bar-mod" class="hud-module armor-inventory-row">
+      <div class="inv-slot active"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+    </div>
+    <div id="keystrokes-mod" class="hud-module keystrokes-container">
+      <div class="key-row"><div class="key" id="key-w" data-key="w">W</div></div>
+      <div class="key-row">
+        <div class="key" id="key-a" data-key="a">A</div>
+        <div class="key" id="key-s" data-key="s">S</div>
+        <div class="key" id="key-d" data-key="d">D</div>
+      </div>
+    </div>
+    <div id="client-overlay" class="client-dashboard-overlay">
+      <div class="dark-blur-bg"></div>
+      <div class="dashboard-window">
+        <header class="dash-header">
+          <div class="left-branding"><span class="client-leaf-logo">🪶</span><span class="logo-text">PRISM HUD</span></div>
+          <div class="center-nav-tabs">
+            <button class="nav-tab active" data-filter="all">All</button>
+            <button class="nav-tab" data-filter="new">New</button>
+            <button class="nav-tab" data-filter="hud">HUD</button>
+            <button class="nav-tab" data-filter="pvp">PvP</button>
+          </div>
+          <div class="right-search">
+            <input type="text" id="mod-search" placeholder="Search..." class="search-input">
+            <button id="close-overlay-btn" class="exit-btn">✕</button>
+          </div>
+        </header>
+        <main class="mods-grid-container" id="mods-container">
+          <div class="feather-mod-card" data-cat="new" id="card-autohide">
+            <div class="card-top-info"><span class="status-tag tag-new">NEW</span><h4>AutoHide HUD</h4><div class="card-visual-icon">░░░</div></div>
+            <div class="card-action-bar">
+              <button class="card-gear-btn" data-mod="sprint-mod">⚙️</button>
+              <label class="toggle-status-btn"><input type="checkbox" id="toggle-autohide"><span class="status-text-label">Disabled</span></label>
+            </div>
+          </div>
+          <div class="feather-mod-card" data-cat="hud" id="card-camera">
+            <div class="card-top-info"><span class="status-tag tag-new">NEW</span><h4>Camera</h4><div class="card-visual-icon">📷</div></div>
+            <div class="card-action-bar">
+              <button class="card-gear-btn" data-mod="fps-mod">⚙️</button>
+              <label class="toggle-status-btn"><input type="checkbox" id="toggle-camera" checked><span class="status-text-label">Enabled</span></label>
+            </div>
+          </div>
+          <div class="feather-mod-card" data-cat="new" id="card-uhc">
+            <div class="card-top-info"><span class="status-tag tag-new">NEW</span><h4>UHC Overlay</h4><div class="card-visual-icon">🍎</div></div>
+            <div class="card-action-bar">
+              <button class="card-gear-btn" data-mod="potion-mod">⚙️</button>
+              <label class="toggle-status-btn"><input type="checkbox" id="toggle-uhc"><span class="status-text-label">Disabled</span></label>
+            </div>
+          </div>
+          <div class="feather-mod-card" data-cat="pvp" id="card-animations">
+            <div class="card-top-info"><span class="status-tag placeholder-tag"></span><h4>Animations</h4><div class="card-visual-icon">⚔️</div></div>
+            <div class="card-action-bar">
+              <button class="card-gear-btn" data-mod="keystrokes-mod">⚙️</button>
+              <label class="toggle-status-btn"><input type="checkbox" id="toggle-animations" checked><span class="status-text-label">Enabled</span></label>
+            </div>
+          </div>
+          <div class="feather-mod-card" data-cat="pvp" id="card-armorbar">
+            <div class="card-top-info"><span class="status-tag placeholder-tag"></span><h4>Armor Bar</h4><div class="card-visual-icon">🛡️</div></div>
+            <div class="card-action-bar">
+              <button class="card-gear-btn" data-mod="armor-bar-mod">⚙️</button>
+              <label class="toggle-status-btn"><input type="checkbox" id="toggle-armorbar" checked><span class="status-text-label">Enabled</span></label>
+            </div>
+          </div>
+          <div class="feather-mod-card" data-cat="pvp" id="card-armorstatus">
+            <div class="card-top-info"><span class="status-tag placeholder-tag"></span><h4>Armor Status</h4><div class="card-visual-icon">🦺</div></div>
+            <div class="card-action-bar">
+              <button class="card-gear-btn" data-mod="armor-status-mod">⚙️</button>
+              <label class="toggle-status-btn"><input type="checkbox" id="toggle-armorstatus" checked><span class="status-text-label">Enabled</span></label>
+            </div>
+          </div>
+          <div class="feather-mod-card" data-cat="hud" id="card-bossbar">
+            <div class="card-top-info"><span class="status-tag placeholder-tag"></span><h4>Boss Bar</h4><div class="card-visual-icon">👑</div></div>
+            <div class="card-action-bar">
+              <button class="card-gear-btn" data-mod="boss-bar-mod">⚙️</button>
+              <label class="toggle-status-btn"><input type="checkbox" id="toggle-bossbar" checked><span class="status-text-label">Enabled</span></label>
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="settings-drawer" id="mod-settings-drawer">
+        <div class="drawer-header">
+          <h3 id="drawer-mod-title">HUD Tweaks</h3>
+          <button id="close-drawer-btn" class="exit-btn">✕</button>
+        </div>
+        <div class="drawer-content">
+          <div class="setting-item">
+            <label>Scale factor (<span id="scale-val">1.0</span>x)</label>
+            <input type="range" id="setting-scale" min="0.7" max="1.5" step="0.1" value="1.0">
+          </div>
+          <div class="setting-item">
+            <label>Background Contrast Opacity (<span id="opacity-val">65</span>%)</label>
+            <input type="range" id="setting-opacity" min="0" max="100" step="5" value="65">
+          </div>
+          <div class="setting-item">
+            <label>Component Theme Accent Color</label>
+            <div class="color-picker-grid">
+              <div class="color-dot active" style="background: #ffffff;" data-color="#ffffff"></div>
+              <div class="color-dot" style="background: #ff4a4a;" data-color="#ff4a4a"></div>
+              <div class="color-dot" style="background: #aaff00;" data-color="#aaff00"></div>
+              <div class="color-dot" style="background: #00ffff;" data-color="#00ffff"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="mobile-toggle-btn" class="client-hud-trigger-fab">⚙️ Prism HUD</button>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
